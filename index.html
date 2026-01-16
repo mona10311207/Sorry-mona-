@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mona</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* স্ক্রলবার বন্ধ রাখা হয়েছে */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* প্রথম টেক্সট অ্যানিমেশন */
+        #intro {
+            text-align: center;
+            font-size: 1.8rem;
+            animation: fadeOut 0.5s forwards 4s; /* ৪ সেকেন্ড পর গায়েব হবে */
+        }
+
+        #love-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+
+        .love-text {
+            position: absolute;
+            white-space: nowrap;
+            opacity: 0;
+            font-weight: bold;
+            animation: popIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ভিডিওর মতো পপ-আপ ইফেক্ট */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        🗣️: My Dear Medam Ji..!!! <br>
+        <<<< 😌❤️🎀✨>>>>
+    </div>
+
+    <div id="love-container"></div>
+
+    <script>
+        const container = document.getElementById('love-container');
+        const phrases = [
+            "I love you Mona ❤️", 
+            "I love you Mona 🌹", 
+            "I love you Mona ✨", 
+            "I love you Mona 💖", 
+            "I love you Mona 🎀", 
+            "I love you Mona 👑",
+            "I love you Mona 🦋",
+            "I love you Mona 💐",
+            "I love you Mona 🍭",
+            "I love you Mona 💌"
+        ];
+
+        setTimeout(() => {
+            const interval = setInterval(() => {
+                createLoveText();
+            }, 70); // ভিডিওর মতো দ্রুত টেক্সট আসার জন্য
+
+            // ১০ সেকেন্ড পর টেক্সট আসা বন্ধ হবে যাতে স্ক্রিন হিজিবিজি না হয়
+            setTimeout(() => clearInterval(interval), 10000);
+        }, 4000);
+
+        function createLoveText() {
+            const span = document.createElement('span');
+            span.className = 'love-text';
+            span.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+
+            // এলোমেলো পজিশন (Random Position)
+            const x = Math.random() * 90; // স্ক্রিনের ডানে-বামে
+            const y = Math.random() * 90; // স্ক্রিনের উপরে-নিচে
+            
+            // এলোমেলো সাইজ (Random Font Size)
+            const size = Math.random() * (25 - 14) + 14; 
+
+            span.style.left = x + '%';
+            span.style.top = y + '%';
+            span.style.fontSize = size + 'px';
+            
+            // হালকা ভিন্ন ভিন্ন সাদা/গোলাপী রঙ
+            const colors = ['#ffffff', '#ffccd5', '#fff0f3', '#ffb3c1'];
+            span.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            container.appendChild(span);
+        }
+    </script>
+</body>
+</html>
+
